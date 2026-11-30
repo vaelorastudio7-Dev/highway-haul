@@ -1,0 +1,39 @@
+:root { --ink:#1d2b2a; --accent:#e8622c; --glass:rgba(18,32,32,.62); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin:0; height:100%; overflow:hidden; background:#cfe6e6; color:#fff; }
+#game { position:fixed; inset:0; width:100%; height:100%; display:block; }
+.hidden { display:none !important; }
+#hud { position:fixed; inset:0; pointer-events:none; }
+.speedo { position:absolute; right:28px; bottom:28px; width:210px; padding:14px 18px; border-radius:16px; background:var(--glass); backdrop-filter:blur(6px); }
+.speed { font-size:56px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; text-align:right; }
+.speed small { font-size:14px; font-weight:500; margin-left:6px; opacity:.75; }
+.rpmbar { height:8px; border-radius:4px; background:rgba(255,255,255,.18); margin:10px 0 8px; overflow:hidden; }
+#hud-rpm { height:100%; width:0; background:linear-gradient(90deg,#7fd36b,#f2c94c 70%,#e8622c); }
+.gear { font-size:13px; letter-spacing:.08em; opacity:.85; text-align:right; }
+.hint { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); font-size:12px; padding:6px 12px; border-radius:10px; background:var(--glass); opacity:.8; white-space:nowrap; }
+.panel-wrap { position:fixed; inset:0; display:grid; place-items:center; background:rgba(20,40,40,.45); backdrop-filter:blur(4px); }
+.panel { width:min(420px,90vw); padding:32px; border-radius:20px; background:rgba(18,32,32,.85); text-align:center; }
+.panel h1 { margin:0 0 8px; font-size:34px; }
+.panel p { margin:8px 0 18px; opacity:.85; }
+.panel .fine { font-size:12px; opacity:.55; margin:18px 0 0; }
+button { font:inherit; font-weight:600; padding:12px 28px; border:0; border-radius:12px; color:#fff; background:var(--accent); cursor:pointer; }
+button:disabled { opacity:.5; cursor:default; }
+button:hover:not(:disabled) { filter:brightness(1.1); }
+#perf { position:fixed; left:12px; top:12px; margin:0; padding:8px 10px; max-width:min(720px,92vw); font:11px/1.45 ui-monospace, Consolas, Menlo, monospace; color:#d8ffe2; background:rgba(6,14,12,.72); border-radius:8px; pointer-events:none; white-space:pre-wrap; }
+#toast { position:fixed; left:50%; top:18px; transform:translateX(-50%); padding:8px 16px; border-radius:10px; background:var(--glass); font-size:14px; pointer-events:none; }
+.field { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; font-size:14px; opacity:.95; }
+.seg { display:inline-flex; background:rgba(255,255,255,.1); border-radius:10px; padding:3px; }
+.seg button { padding:7px 14px; font-size:13px; font-weight:600; background:transparent; border-radius:8px; opacity:.75; }
+.seg button.active { background:var(--accent); opacity:1; }
+
+#minimap { position:absolute; top:16px; right:16px; width:208px; pointer-events:auto; }
+#minimap canvas { display:block; width:208px; height:208px; border-radius:50%; border:3px solid rgba(18,32,32,.85); box-shadow:0 4px 18px rgba(0,0,0,.35); background:#8fa88a; touch-action:none; }
+.mm-btns { position:absolute; top:0; left:-40px; display:flex; flex-direction:column; gap:6px; }
+.mm-btns button { width:32px; height:32px; padding:0; border-radius:8px; font-size:16px; background:var(--glass); }
+#mm-orient { font-size:9px; line-height:1.05; font-weight:700; }
+#nav-info { margin:8px 0 0; padding:7px 10px; font:600 12px/1.35 system-ui, sans-serif; white-space:pre-wrap; background:var(--glass); border-radius:10px; text-align:center; }
+#minimap.expanded { position:fixed; inset:0; width:auto; display:grid; place-items:center; background:rgba(10,20,20,.55); backdrop-filter:blur(3px); }
+#minimap.expanded canvas { width:min(78vh,78vw); height:min(78vh,78vw); border-radius:16px; cursor:grab; }
+#minimap.expanded .mm-btns { position:absolute; top:12px; right:12px; left:auto; flex-direction:row; }
+#minimap.expanded .mm-btns button { width:auto; min-width:36px; padding:0 8px; }
+#minimap.expanded #nav-info { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); min-width:260px; }

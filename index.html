@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Highway Haul</title>
+  <link rel="stylesheet" href="/src/ui/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="speedo">
+      <div class="speed"><span id="hud-speed">0</span><small>km/h</small></div>
+      <div class="rpmbar"><div id="hud-rpm"></div></div>
+      <div class="gear">GEAR <b id="hud-gear">N</b> · <span id="hud-cam">Chase</span></div>
+    </div>
+    <div id="minimap">
+      <canvas id="minimap-canvas"></canvas>
+      <div class="mm-btns">
+        <button id="mm-zoom-in" title="Zoom in (+)">+</button>
+        <button id="mm-zoom-out" title="Zoom out (-)">−</button>
+        <button id="mm-orient" title="Toggle heading-up / north-up">Heading up</button>
+        <button id="mm-expand" title="Expand map (M)">⤢</button>
+      </div>
+      <pre id="nav-info"></pre>
+    </div>
+    <div class="hint">W/↑ accelerate · S/↓ brake &amp; reverse · A/D steer · Space handbrake · C camera · R reset · M map · N destination · +/− zoom · G graphics · F3 perf · F4 record · Esc pause</div>
+  </div>
+
+  <pre id="perf"></pre>
+  <div id="toast" class="hidden"></div>
+
+  <div id="overlay" class="panel-wrap">
+    <div class="panel">
+      <h1>Highway Haul</h1>
+      <p id="overlay-text">Loading the valley…</p>
+      <button id="overlay-btn" disabled>Loading</button>
+      <div class="field">
+        <span>Graphics</span>
+        <div class="seg" id="quality-seg">
+          <button data-q="auto">Auto</button>
+          <button data-q="low">Low</button>
+          <button data-q="medium">Medium</button>
+          <button data-q="high">High</button>
+          <button data-q="ultra">Ultra</button>
+        </div>
+      </div>
+      <p class="fine" id="hw-note"></p>
+      <p class="fine">Stage 1 – free drive on the scenic loop highway.</p>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
